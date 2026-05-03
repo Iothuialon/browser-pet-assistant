@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Browser Pet - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img src="../../assets/icons/icon48.png" alt="Logo" class="logo">
+      <div>
+        <h1>Browser Pet Settings</h1>
+        <p class="header-sub">Customize your companion and browsing experience.</p>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Pet Status Card -->
+      <section class="section status-card">
+        <div class="status-pet">
+          <div id="optionsSprite" class="status-sprite" aria-label="Pet sprite"></div>
+          <div class="status-info">
+            <p class="status-name" id="optionsName"></p>
+            <p class="status-stage" id="optionsStage">Egg 🥚</p>
+            <p class="status-rel" id="optionsRelationship">Stranger</p>
+          </div>
+        </div>
+        <div class="status-stats">
+          <div class="stat-pill">
+            <span class="stat-pill-label">Level</span>
+            <span class="stat-pill-val" id="optionsLevel">1</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-label">XP</span>
+            <span class="stat-pill-val" id="optionsXP">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-label">Streak</span>
+            <span class="stat-pill-val" id="optionsStreak">🔥 0</span>
+          </div>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-bar">
+            <div class="xp-bar-fill" id="optionsXpFill" style="width:0%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pet Customization -->
+      <section class="section">
+        <h2>Pet Customization</h2>
+
+        <div class="field">
+          <label for="petId">Pet Type</label>
+          <select id="petId" class="select-box">
+            <option value="sparky">⚡ Sparky (Electric Mouse)</option>
+            <option value="ember">🔥 Ember (Fire Dino)</option>
+            <option value="aqua">💧 Aqua (Water Turtle)</option>
+            <option value="leafy">🌿 Leafy (Grass Bulb)</option>
+          </select>
+          <p class="help-text">Choose your virtual companion.</p>
+        </div>
+
+        <div class="field">
+          <label for="personality">Personality Trait</label>
+          <select id="personality" class="select-box">
+            <option value="playful">Playful — Energetic, frequent speech, easily excited</option>
+            <option value="scholarly">Scholarly — Quiet, patient, loves reading & docs</option>
+            <option value="shy">Shy — Rarely speaks, gentle reactions</option>
+            <option value="energetic">Energetic — Super hyper, gets bored fast</option>
+            <option value="zen">Zen — Calm, slow, ignores rapid scrolling</option>
+          </select>
+          <p class="help-text">Changes how often the pet reacts and what triggers mood shifts.</p>
+        </div>
+      </section>
+
+      <!-- Achievements -->
+      <section class="section">
+        <h2>Achievements <span id="optionsAchCount" class="badge">0</span></h2>
+        <div id="optionsAchGrid" class="ach-grid">
+          <p class="help-text">No achievements unlocked yet. Keep browsing!</p>
+        </div>
+      </section>
+
+      <!-- Behavior & Privacy -->
+      <section class="section">
+        <h2>Behavior &amp; Privacy</h2>
+
+        <div class="field">
+          <label for="silentSites">Silent Sites (Do Not Disturb)</label>
+          <textarea id="silentSites" rows="4" placeholder="github.com&#10;stackoverflow.com&#10;meet.google.com"></textarea>
+          <p class="help-text">One domain per line. The pet will <strong>not appear</strong> on these sites.</p>
+        </div>
+      </section>
+
+      <!-- Danger Zone -->
+      <section class="section danger-zone">
+        <h2>Danger Zone</h2>
+        <p class="help-text" style="margin-bottom:10px;">This will erase all pet progress, achievements, and history. It cannot be undone.</p>
+        <button id="btnReset" class="btn btn-danger">Reset Pet Data</button>
+        <span id="resetStatus" class="status-msg"></span>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <button id="btnSave" class="btn btn-primary">Save Settings</button>
+      <span id="saveStatus" class="status-msg"></span>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

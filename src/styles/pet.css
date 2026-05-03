@@ -1,0 +1,10 @@
+/*
+ * pet.css — DEAD FILE — DO NOT EDIT
+ *
+ * All pet overlay CSS is now injected programmatically as an inline <style>
+ * element inside the Shadow DOM by src/content/pet-renderer.js (the CSS array
+ * constant near the top of that file).
+ *
+ * This file is kept in the repo only as a reference/diff aid.
+ * It is NOT loaded by the extension (not listed in manifest.json).
+ */

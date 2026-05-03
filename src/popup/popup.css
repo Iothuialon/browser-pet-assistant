@@ -1,0 +1,390 @@
+/* ==========================================================================
+   popup.css — Extension popup styles
+   ========================================================================== */
+
+:root {
+  --color-bg:            #1e1e2e;
+  --color-surface:       #2a2a3e;
+  --color-border:        #3a3a5a;
+  --color-primary:       #7c5cbf;
+  --color-primary-hover: #9170d8;
+  --color-text:          #e0e0f0;
+  --color-muted:         #8888aa;
+  --color-accent:        #f5a623;
+  --color-xp:            #56c2a0;
+  --color-danger:        #e06c75;
+  --radius:              8px;
+  --font:                'Segoe UI', system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 240px;
+  font-family: var(--font);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   Layout
+   -------------------------------------------------------------------------- */
+.popup {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+.popup__header {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.popup__title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Pet preview
+   -------------------------------------------------------------------------- */
+.popup__pet-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.popup__sprite {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  flex-shrink: 0;
+  /* Default: idle 4-frame cycle — overridden by data-animation selectors below */
+  animation: popup-idle 1.4s steps(4) infinite;
+}
+
+@keyframes popup-idle {
+  from { background-position: 0 0; }
+  to   { background-position: -256px 0; }
+}
+
+@keyframes popup-sleep {
+  from { background-position: 0 0; }
+  to   { background-position: -128px 0; }
+}
+
+/* Sleeping — 2-frame slow cycle */
+.popup__sprite[data-animation="sleeping"] {
+  animation: popup-sleep 3s steps(2) infinite;
+}
+/* Excited — fast 4-frame cycle */
+.popup__sprite[data-animation="excited"] {
+  animation: popup-idle 0.25s steps(4) infinite;
+}
+/* Curious — 4-frame cycle */
+.popup__sprite[data-animation="curious"] {
+  animation: popup-idle 1.8s steps(4) infinite;
+}
+
+.popup__pet-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.popup__pet-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.popup__pet-mood {
+  font-size: 12px;
+  color: var(--color-muted);
+  text-transform: capitalize;
+}
+
+.popup__pet-relationship {
+  font-size: 11px;
+  color: var(--color-accent);
+  text-transform: capitalize;
+}
+
+/* --------------------------------------------------------------------------
+   XP Section
+   -------------------------------------------------------------------------- */
+.popup__xp-section {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.popup__level-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.popup__level-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.popup__stage {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.popup__streak {
+  font-size: 11px;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.popup__xp-bar {
+  height: 8px;
+  background: var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.popup__xp-fill {
+  height: 100%;
+  background: var(--color-xp);
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.popup__xp-text {
+  font-size: 10px;
+  color: var(--color-muted);
+  text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   Stats / Pet Select
+   -------------------------------------------------------------------------- */
+.popup__stats {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.popup__stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.popup__stat-label {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.popup__select {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 12px;
+  padding: 3px 6px;
+  outline: none;
+  cursor: pointer;
+  flex: 1;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.popup__select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(124, 92, 191, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   Achievements
+   -------------------------------------------------------------------------- */
+.popup__achievements {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.popup__achievements-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.popup__ach-count {
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 10px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.popup__ach-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 80px;
+  overflow-y: auto;
+}
+
+.popup__ach-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  border-radius: 4px;
+  transition: background 0.12s ease;
+}
+
+.popup__ach-item:hover {
+  background: var(--color-surface);
+}
+
+.popup__ach-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.popup__ach-name {
+  font-size: 11px;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.popup__ach-empty {
+  font-size: 11px;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   Actions
+   -------------------------------------------------------------------------- */
+.popup__actions {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+}
+
+.popup__btn {
+  flex: 1;
+  padding: 7px 10px;
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.popup__btn:active { transform: scale(0.96); }
+
+.popup__btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.popup__btn--primary:hover { background: var(--color-primary-hover); box-shadow: 0 2px 8px rgba(124,92,191,0.35); }
+
+.popup__btn--secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+.popup__btn--secondary:hover { background: var(--color-border); }
+
+.popup__btn--icon {
+  flex: 0 0 30px;
+  background: transparent;
+  color: var(--color-muted);
+  border: none;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.popup__btn--icon:hover { color: var(--color-text); background: var(--color-surface); }
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.popup__footer {
+  padding: 5px 14px 8px;
+  text-align: right;
+}
+
+.popup__version {
+  font-size: 10px;
+  color: var(--color-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Loading skeleton — fades in once JS adds .is-loaded to body
+   -------------------------------------------------------------------------- */
+@keyframes popup-skeleton-pulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.7; }
+}
+
+body:not(.is-loaded) .popup__pet-name,
+body:not(.is-loaded) .popup__pet-mood,
+body:not(.is-loaded) .popup__pet-relationship,
+body:not(.is-loaded) .popup__level-label,
+body:not(.is-loaded) .popup__stage,
+body:not(.is-loaded) .popup__streak,
+body:not(.is-loaded) .popup__xp-text {
+  background: var(--color-border);
+  color: transparent;
+  border-radius: 4px;
+  min-width: 60px;
+  animation: popup-skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+body:not(.is-loaded) .popup__xp-fill {
+  animation: popup-skeleton-pulse 1.2s ease-in-out infinite;
+  width: 60% !important;
+}
+
+/* Fade in the whole popup smoothly once loaded */
+body.is-loaded .popup {
+  animation: popup-fade-in 0.2s ease-out both;
+}
+
+@keyframes popup-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

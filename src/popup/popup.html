@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browser Pet</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <!-- Header -->
+    <header class="popup__header">
+      <span class="popup__title">Browser Pet</span>
+      <button class="popup__btn popup__btn--icon" id="btnOptions" aria-label="Settings" title="Settings">⚙️</button>
+    </header>
+
+    <!-- Pet preview -->
+    <section class="popup__pet-preview" aria-label="Pet preview">
+      <div class="popup__sprite" id="popupSprite" role="img" aria-label="Pet sprite"></div>
+      <div class="popup__pet-info">
+        <p class="popup__pet-name" id="popupPetName"></p>
+        <p class="popup__pet-mood" id="popupPetMood">😊 Happy</p>
+        <p class="popup__pet-relationship" id="popupRelationship">Stranger</p>
+      </div>
+    </section>
+
+    <!-- XP bar -->
+    <section class="popup__xp-section" aria-label="XP and level">
+      <div class="popup__level-row">
+        <span class="popup__level-label">Lv <span id="popupLevel">1</span></span>
+        <span class="popup__stage" id="popupStage">Egg 🥚</span>
+        <span class="popup__streak" id="popupStreak" title="Daily streak">🔥 0</span>
+      </div>
+      <div class="popup__xp-bar" role="progressbar" aria-label="XP progress">
+        <div class="popup__xp-fill" id="popupXpFill" style="width: 0%"></div>
+      </div>
+      <div class="popup__xp-text" id="popupXpText">0 / 100 XP</div>
+    </section>
+
+    <!-- Pet type -->
+    <section class="popup__stats" aria-label="Pet selection">
+      <div class="popup__stat">
+        <span class="popup__stat-label">Pet Type</span>
+        <select id="popupPetSelect" class="popup__select" aria-label="Select pet type">
+          <option value="sparky">⚡ Sparky (Electric Mouse)</option>
+          <option value="ember">🔥 Ember (Fire Dino)</option>
+          <option value="aqua">💧 Aqua (Water Turtle)</option>
+          <option value="leafy">🌿 Leafy (Grass Bulb)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section class="popup__achievements" aria-label="Recent achievements">
+      <div class="popup__achievements-header">
+        <span>🏆 Achievements</span>
+        <span id="popupAchCount" class="popup__ach-count">0</span>
+      </div>
+      <div id="popupAchList" class="popup__ach-list">
+        <span class="popup__ach-empty">No achievements yet — keep browsing!</span>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <section class="popup__actions" aria-label="Pet actions">
+      <button class="popup__btn popup__btn--primary" id="btnToggleVisibility" aria-label="Toggle pet visibility">
+        …
+      </button>
+      <button class="popup__btn popup__btn--secondary" id="btnPet" aria-label="Pet the pet">
+        Pet ✋
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="popup__footer">
+      <span class="popup__version" id="popupVersion">v0.1.0</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

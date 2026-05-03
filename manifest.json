@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Pet Assistant",
+  "version": "0.1.0",
+  "description": "An animated pixel art pet that lives in your browser and reacts to your browsing habits.",
+
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+
+  "options_page": "src/options/options.html",
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "src/shared/constants.js",
+        "src/shared/utils.js",
+        "src/content/speech-bubble.js",
+        "src/content/mood-engine.js",
+        "src/content/page-observer.js",
+        "src/content/event-handler.js",
+        "src/content/pet-renderer.js",
+        "src/content/pet-world.js",
+        "src/content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    },
+    "default_title": "Browser Pet"
+  },
+
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/sprites/*/*.png"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
